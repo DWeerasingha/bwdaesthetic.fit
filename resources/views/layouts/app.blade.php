@@ -43,24 +43,49 @@
 
     <footer class="border-t border-ink/10 bg-white">
         <div class="mx-auto max-w-5xl px-6 py-12 sm:px-8 sm:py-16">
-            <div class="flex flex-col gap-8 sm:flex-row sm:items-start sm:justify-between">
-                <div class="space-y-2">
-                    <p class="font-serif text-xl text-ink">Build With Dulen</p>
+            <div class="flex flex-col gap-10 sm:flex-row sm:items-start sm:justify-between">
+
+                {{-- LEFT: logo + disclaimer --}}
+                <div class="space-y-3">
+                    <a href="{{ route('home') }}" class="inline-flex items-center">
+                        <img
+                            src="{{ asset('images/bwd-logo.png') }}"
+                            alt="Build With Dulen"
+                            width="993"
+                            height="475"
+                            loading="lazy"
+                            class="h-11 w-auto mix-blend-multiply sm:h-12"
+                        >
+                    </a>
                     <p class="max-w-sm text-xs leading-relaxed text-stone">
                         {{-- TODO: Replace with final legal/coaching disclaimer wording if needed. --}}
                         Online fitness coaching. Information shared here is for educational and training purposes and is not medical advice.
                     </p>
                 </div>
 
-                <nav aria-label="Footer" class="flex flex-wrap gap-x-6 gap-y-3 text-sm text-stone">
-                    <a href="{{ route('privacy') }}" class="transition-colors duration-200 hover:text-ink">Privacy</a>
-                    <a href="{{ route('terms') }}" class="transition-colors duration-200 hover:text-ink">Terms</a>
-                    <a href="{{ route('not-medical-advice') }}" class="transition-colors duration-200 hover:text-ink">Not medical advice</a>
-                    {{-- TODO: Replace with real Instagram profile URL --}}
-                    <a href="#todo-instagram" class="transition-colors duration-200 hover:text-ink" title="TODO: Add Instagram URL">Instagram (TODO)</a>
-                    {{-- TODO: Replace with real WhatsApp contact URL --}}
-                    <a href="#todo-whatsapp" class="transition-colors duration-200 hover:text-ink" title="TODO: Add WhatsApp URL">WhatsApp (TODO)</a>
-                </nav>
+                {{-- RIGHT: Aristotle quote — text left, image right --}}
+                <figure class="footer-quote flex flex-row items-center gap-2 sm:max-w-[420px]">
+                    <div class="max-w-[275px]">
+                        <blockquote>
+                            <p class="font-serif italic text-ink leading-[1.4] footer-quote__text">
+                                We are what we repeatedly do. Excellence, then, is not an act, but a habit.
+                            </p>
+                        </blockquote>
+                        <div class="mt-3 mb-2 h-px w-6 bg-gold" aria-hidden="true"></div>
+                        <figcaption class="font-sans text-stone uppercase tracking-[0.12em] footer-quote__credit">
+                            Will Durant, on Aristotle
+                        </figcaption>
+                    </div>
+                    <img
+                        src="{{ asset('images/aristotle.png') }}"
+                        alt="Ink portrait of Aristotle"
+                        width="96"
+                        height="96"
+                        loading="lazy"
+                        class="w-20 h-20 sm:w-24 sm:h-24 flex-shrink-0 mix-blend-multiply select-none"
+                    >
+                </figure>
+
             </div>
 
             <div class="mt-10 border-t border-ink/10 pt-6 text-xs text-stone">
@@ -68,5 +93,6 @@
             </div>
         </div>
     </footer>
+    @stack('scripts')
 </body>
 </html>

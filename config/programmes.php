@@ -6,7 +6,9 @@ return [
         'title' => 'The Aesthetic Programme',
         'audience' => 'Men',
         'image' => 'images/programme-men.webp',
+        'focus' => '42% 50%',
         'alt' => 'Classical Greek statue silhouette representing The Aesthetic Programme for men',
+        'form_url' => 'https://docs.google.com/forms/d/e/1FAIpQLSc94nIrYRzggBKOi3RlK6dsCIqTi2JpdEnhInsIgi-oULi8RQ/viewform?usp=header',
         'intro' => 'This programme is suitable for you if you:',
         'items' => [
             ['icon' => 'shield', 'text' => 'Have extra fat around your chest'],
@@ -19,10 +21,12 @@ return [
     ],
     [
         'slug' => 'hourglass-programme',
-        'title' => 'The Hourglass Programme',
+        'title' => 'Hour Glass of Aesthetic Program',
         'audience' => 'Women',
         'image' => 'images/programme-women.webp',
+        'focus' => '40% 50%',
         'alt' => 'Classical Greek sculpture aesthetic representing The Hourglass Programme for women',
+        'form_url' => 'https://docs.google.com/forms/d/e/1FAIpQLSeNPN8M_6Fl9gU6pGiIEIgVMoKMMIy785wuhc1ERAsgx-3_IQ/viewform?usp=header',
         'intro' => 'This programme is suitable for you if you:',
         'items' => [
             ['icon' => 'flame', 'text' => 'Want to lose body fat'],

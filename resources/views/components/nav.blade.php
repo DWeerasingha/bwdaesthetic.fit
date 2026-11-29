@@ -1,6 +1,7 @@
 @php
     $links = [
         ['label' => 'Home', 'route' => 'home'],
+        ['label' => 'Client Login', 'route' => 'client-login'],
         ['label' => 'Programme', 'route' => 'programme'],
         ['label' => 'Guides', 'route' => 'guides'],
         ['label' => 'About', 'route' => 'about'],
