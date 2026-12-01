@@ -6,7 +6,7 @@
 
     @php
         $pageTitle = trim($__env->yieldContent('title', 'Build With Dulen — Online Fitness Coaching'));
-        $pageDescription = trim($__env->yieldContent('description', 'TODO: Online fitness coaching by Dulen — steady strength in body and mind.'));
+        $pageDescription = trim($__env->yieldContent('description', 'Online fitness coaching by Dulen Weerasingha with The Aesthetic Program and The Hourglass Aesthetic Program.'));
         $ogTitle = trim($__env->yieldContent('og_title', $pageTitle));
         $ogDescription = trim($__env->yieldContent('og_description', $pageDescription));
         $ogType = trim($__env->yieldContent('og_type', 'website'));
@@ -79,8 +79,8 @@
                     <img
                         src="{{ asset('images/aristotle.png') }}"
                         alt="Ink portrait of Aristotle"
-                        width="96"
-                        height="96"
+                        width="192"
+                        height="192"
                         loading="lazy"
                         class="w-20 h-20 sm:w-24 sm:h-24 flex-shrink-0 mix-blend-multiply select-none"
                     >

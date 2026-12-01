@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Programmes for Men and Women | Build With Dulen')
-@section('description', 'TODO: Choose between The Aesthetic Programme for men and The Hourglass Programme for women. Honest one-on-one online coaching with Dulen.')
+@section('description', 'Choose between The Aesthetic Program for men and The Hourglass Aesthetic Program for women. One-on-one online coaching with Dulen.')
 
 @section('content')
     <section class="bg-white pt-10 pb-20 text-ink sm:pt-14 sm:pb-24">

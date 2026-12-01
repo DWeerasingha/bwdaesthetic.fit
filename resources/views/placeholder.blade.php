@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', $title . ' — Build With Dulen')
-@section('description', 'TODO: Placeholder page for ' . $title . ' on Build With Dulen.')
+@section('description', $title . ' on Build With Dulen — online fitness coaching with The Aesthetic Program and The Hourglass Aesthetic Program.')
 
 @section('content')
     <x-section surface="white">

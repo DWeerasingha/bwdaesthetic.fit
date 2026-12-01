@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Guides — Build With Dulen')
-@section('description', 'TODO: Practical training and mindset guides written by Dulen—clear, restrained, and built for steady progress.')
+@section('description', 'Practical training and mindset guides by Dulen Weerasingha to support The Aesthetic Program and The Hourglass Aesthetic Program.')
 
 @section('content')
     <x-section surface="white" spacing="hero">

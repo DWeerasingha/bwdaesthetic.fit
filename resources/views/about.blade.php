@@ -15,12 +15,15 @@
                 <div class="flex justify-center lg:col-span-5 lg:justify-start">
                     <div class="about-photo w-full max-w-[420px] lg:max-w-none">
                         <div class="aspect-[4/5] w-full overflow-hidden rounded-3xl border border-ink/10 bg-marble shadow-[0_8px_32px_rgba(17,17,17,0.08)]">
-                            @if (file_exists(public_path('images/dulen.jpg')))
+                            @php
+                                $uploadedProfileUrl = \App\Http\Controllers\Admin\ProfileController::publicPhotoUrl();
+                            @endphp
+                            @if ($uploadedProfileUrl || file_exists(public_path('images/dulen.jpg')))
                                 <img
-                                    src="{{ asset('images/dulen.jpg') }}"
+                                    src="{{ $uploadedProfileUrl ?? asset('images/dulen.jpg') }}"
                                     alt="Dulen, founder and coach at Build With Dulen"
-                                    width="800"
-                                    height="1000"
+                                    width="819"
+                                    height="1024"
                                     loading="eager"
                                     fetchpriority="high"
                                     class="h-full w-full object-cover object-top"
@@ -88,4 +91,114 @@
             </div>
         </div>
     </section>
+
+    {{-- Client Testimonials --}}
+    @php
+        $dbTestimonials = \App\Models\Testimonial::query()
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get();
+
+        if ($dbTestimonials->isNotEmpty()) {
+            $testimonials = $dbTestimonials->map(fn ($t) => [
+                'url' => $t->publicUrl(),
+                'alt' => $t->alt_text ?: 'Client transformation',
+                'width' => 1600,
+                'height' => 900,
+            ])->all();
+        } else {
+            $staticItems = [
+                ['file' => 'testimonial-1.jpg', 'alt' => 'HGAP client transformation from 40kg to 60kg', 'width' => 1024, 'height' => 575],
+                ['file' => 'testimonial-2.jpg', 'alt' => 'AP client transformation from 80kg to 67kg', 'width' => 1024, 'height' => 575],
+            ];
+            $testimonials = array_map(function ($item) {
+                $fullPath = public_path('images/testimonials/' . $item['file']);
+                $version = file_exists($fullPath) ? '?v=' . filemtime($fullPath) : '';
+
+                return [
+                    'url' => asset('images/testimonials/' . $item['file']) . $version,
+                    'alt' => $item['alt'],
+                    'width' => $item['width'],
+                    'height' => $item['height'],
+                ];
+            }, $staticItems);
+        }
+    @endphp
+
+    <section id="testimonials" class="border-t border-ink/10 bg-white py-20 text-ink sm:py-28" aria-labelledby="testimonials-heading">
+        <div class="mx-auto w-full max-w-6xl px-6 sm:px-8">
+
+            {{-- Section Header --}}
+            <div class="mb-12 text-center">
+                <p class="text-xs font-bold tracking-[0.08em] uppercase text-gold">CLIENT RESULTS</p>
+                <h2 id="testimonials-heading" class="mt-2 font-serif text-4xl font-bold leading-tight tracking-tight text-ink sm:text-5xl">
+                    Testimonials
+                </h2>
+            </div>
+
+            {{-- 16:9 Landscape Grid (1 col mobile, 2 cols tablet/desktop) --}}
+            <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                @foreach ($testimonials as $index => $testimonial)
+                    <div
+                        style="transition-delay: {{ $index * 80 }}ms;"
+                        class="testimonial-card relative aspect-video w-full overflow-hidden rounded-2xl border border-ink/10 bg-marble shadow-[0_8px_32px_rgba(17,17,17,0.08)] hover:shadow-[0_14px_40px_rgba(17,17,17,0.12)]"
+                    >
+                        <img
+                            src="{{ $testimonial['url'] }}"
+                            alt="{{ $testimonial['alt'] }}"
+                            width="{{ $testimonial['width'] }}"
+                            height="{{ $testimonial['height'] }}"
+                            loading="lazy"
+                            class="h-full w-full object-cover"
+                        >
+                    </div>
+                @endforeach
+            </div>
+
+            {{-- Disclaimer --}}
+            <p class="mt-8 text-center text-xs text-stone">
+                Individual results vary. Shared with client permission.
+            </p>
+
+        </div>
+    </section>
+
+    @push('scripts')
+    <script>
+    (function () {
+        'use strict';
+
+        var section = document.getElementById('testimonials');
+        if (!section) return;
+
+        var cards = Array.prototype.slice.call(section.querySelectorAll('.testimonial-card'));
+        var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // Scroll-in reveal
+        if (reducedMotion || !('IntersectionObserver' in window)) {
+            cards.forEach(function (card) {
+                card.classList.add('is-visible');
+                card.style.transitionDelay = '0ms';
+            });
+        } else {
+            var observer = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        var card = entry.target;
+                        card.classList.add('is-visible');
+                        // Clear stagger delay after entrance so hover feels instant
+                        var delay = parseInt(card.style.transitionDelay, 10) || 0;
+                        window.setTimeout(function () {
+                            card.style.transitionDelay = '0ms';
+                        }, delay + 550);
+                        observer.unobserve(card);
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            cards.forEach(function (card) { observer.observe(card); });
+        }
+    })();
+    </script>
+    @endpush
 @endsection

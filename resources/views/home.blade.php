@@ -1,7 +1,7 @@
 ﻿@extends('layouts.app')
 
-@section('title', 'Build With Dulen â€” Online Fitness Coaching')
-@section('description', 'TODO: Honest one-on-one online fitness coaching with Dulen. Steady strength in body and mind.')
+@section('title', 'Build With Dulen — Online Fitness Coaching')
+@section('description', 'Online fitness coaching with Dulen Weerasingha. Build strength and physique through The Aesthetic Program and The Hourglass Aesthetic Program.')
 
 @section('content')
     {{-- Hero --}}
@@ -12,10 +12,10 @@
         {{-- Statue background: top 55vh on mobile, left-anchored background fading right into white on desktop --}}
         <div class="relative h-[55vh] w-full shrink-0 overflow-hidden lg:absolute lg:inset-y-0 lg:left-0 lg:h-full lg:w-[70%]">
             <img
-                src="{{ asset('images/statue-hero.webp') }}"
+                src="{{ asset('images/programme-men.webp') }}"
                 alt="Classical Greek statue holding a dumbbell beside a marble column"
-                width="1024"
-                height="576"
+                width="1672"
+                height="941"
                 loading="eager"
                 fetchpriority="high"
                 class="h-full w-full object-cover object-[32%_top] lg:object-left"
@@ -77,7 +77,7 @@
 
                     <p class="mt-6 max-w-[60ch] text-[1.1rem] leading-[1.75] text-stone">
                         {{-- TODO: Replace [X] with years, [describe starting point] with your own words --}}
-                        [X] years ago I began my fitness journey as [describe starting point]. What started as a search for confidence became a lifelong discipline. Physical change doesn't happen overnight, but chasing strength gave me something to work toward every single day â€” a goal I could see take shape from one session to the next. Today I coach others through two programmes, The Aesthetic Program and The Hourglass Aesthetic Program, built on the same patient, progressive approach that changed me.
+                        [X] years ago I began my fitness journey as [describe starting point]. What started as a search for confidence became a lifelong discipline. Physical change doesn't happen overnight, but chasing strength gave me something to work toward every single day — a goal I could see take shape from one session to the next. Today I coach others through two programmes, The Aesthetic Program and The Hourglass Aesthetic Program, built on the same patient, progressive approach that changed me.
                     </p>
 
                     <div class="mt-10">
@@ -102,12 +102,15 @@
                 <div class="flex justify-center lg:col-span-5 lg:justify-end order-first lg:order-last">
                     <div class="w-full max-w-[420px] lg:max-w-none">
                         <div class="aspect-[4/5] w-full overflow-hidden rounded-3xl border border-ink/10 bg-marble shadow-[0_8px_32px_rgba(17,17,17,0.08)]">
-                            @if (file_exists(public_path('images/dulen.jpg')))
+                            @php
+                                $uploadedProfileUrl = \App\Http\Controllers\Admin\ProfileController::publicPhotoUrl();
+                            @endphp
+                            @if ($uploadedProfileUrl || file_exists(public_path('images/dulen.jpg')))
                                 <img
-                                    src="{{ asset('images/dulen.jpg') }}"
+                                    src="{{ $uploadedProfileUrl ?? asset('images/dulen.jpg') }}"
                                     alt="Dulen Weerasingha, founder and coach at Build With Dulen"
-                                    width="800"
-                                    height="1000"
+                                    width="819"
+                                    height="1024"
                                     loading="lazy"
                                     class="h-full w-full object-cover object-top"
                                 >
@@ -205,8 +208,8 @@
                                 id="pillars-img-men-front"
                                 src="{{ asset('images/body-man-front.png') }}"
                                 alt="Marble statue of a man, front view, with labels for shoulders, arms, chest and core"
-                                width="1024"
-                                height="1536"
+                                width="682"
+                                height="1024"
                                 loading="lazy"
                                 class="absolute inset-0 h-full w-full object-cover opacity-100 transition-opacity duration-300 motion-reduce:transition-none"
                             >
@@ -214,8 +217,8 @@
                                 id="pillars-img-men-back"
                                 src="{{ asset('images/body-man-back.png') }}"
                                 alt="Marble statue of a man, back view, with labels for back and legs"
-                                width="1024"
-                                height="1536"
+                                width="682"
+                                height="1024"
                                 loading="lazy"
                                 class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-300 motion-reduce:transition-none"
                             >
@@ -254,8 +257,8 @@
                                 id="pillars-img-women-front"
                                 src="{{ asset('images/body-woman-front.png') }}"
                                 alt="Marble statue of a woman, front view, with labels for shoulders, arms, chest and core"
-                                width="1024"
-                                height="1536"
+                                width="682"
+                                height="1024"
                                 loading="lazy"
                                 class="absolute inset-0 h-full w-full object-cover opacity-100 transition-opacity duration-300 motion-reduce:transition-none"
                             >
@@ -263,8 +266,8 @@
                                 id="pillars-img-women-back"
                                 src="{{ asset('images/body-woman-back.png') }}"
                                 alt="Marble statue of a woman, back view, with labels for back, glutes and legs"
-                                width="1024"
-                                height="1536"
+                                width="682"
+                                height="1024"
                                 loading="lazy"
                                 class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-300 motion-reduce:transition-none"
                             >

@@ -170,3 +170,31 @@
 .footer-quote__credit {
     font-size: 0.65rem;
 }
+
+/* ═══ Testimonials Grid ═══ */
+.testimonial-card {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 500ms ease-out, transform 500ms ease-out, box-shadow 250ms ease;
+}
+
+.testimonial-card.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.testimonial-card.is-visible:hover {
+    transform: translateY(-4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .testimonial-card {
+        opacity: 1;
+        transform: none;
+        transition: box-shadow 250ms ease;
+    }
+
+    .testimonial-card.is-visible:hover {
+        transform: none;
+    }
+}
